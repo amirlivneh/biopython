@@ -12,6 +12,7 @@ GOA files can be found here ftp://ftp.ebi.ac.uk/pub/databases/GO/goa/
 import os
 import tempfile
 import unittest
+from io import StringIO
 
 from Bio.UniProt import GOA
 
@@ -60,6 +61,20 @@ class GoaTests(unittest.TestCase):
         self.assertEqual(recs[0]["DB:Reference"], ["PMID:10652251"])
         self.assertEqual(recs[0]["Evidence"], "TAS")
         self.assertEqual(recs[0]["With"], [""])
+
+    def test_gaf_by_protein_iterator(self):
+        """Test GOA GAF file iterator, grouped by protein."""
+        with open("UniProt/goa_yeast.gaf") as handle:
+            text = handle.read()
+        for version in ("1.0", "2.0"):
+            with self.subTest(version=version):
+                gaf = text.replace("!gaf-version: 2.0", f"!gaf-version: {version}", 1)
+                groups = list(GOA.gafbyproteiniterator(StringIO(gaf)))
+                self.assertEqual(len(groups), 139)
+                self.assertEqual(
+                    [rec for group in groups for rec in group],
+                    list(GOA.gafiterator(StringIO(gaf))),
+                )
 
     def test_gpa_iterator(self):
         """Test GOA GPA file iterator."""
