@@ -16,6 +16,7 @@ class ModTest(unittest.TestCase):
         self.assertRaises(ValueError, chi2.cdf_chi2, df=1, stat=-3.84)
         self.assertRaises(TypeError, chi2.cdf_chi2, df="d", stat="stat")
         self.assertAlmostEqual(chi2.cdf_chi2(2, 3.84), 0.1466070, places=5)
+        self.assertAlmostEqual(chi2.cdf_chi2(3, 7.81), 0.0501061, places=5)
 
     def test_ln_gamma(self):
         self.assertRaises(ValueError, chi2._ln_gamma_function, -1)

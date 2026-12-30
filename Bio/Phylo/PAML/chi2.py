@@ -123,10 +123,9 @@ def _incomplete_gamma(x, alpha):
         if pn[5] != 0:
             rn = pn[4] / pn[5]
             dif = abs(gin - rn)
-            if dif > accurate:
-                gin = rn
-            elif dif <= accurate * rn:
+            if dif <= accurate and dif <= accurate * rn:
                 break
+            gin = rn
         for i in range(4):
             pn[i] = pn[i + 2]
         if abs(pn[4]) < overflow:
